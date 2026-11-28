@@ -1,0 +1,273 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FOOTBALL ZONE</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-inner">
+            <h1>⚽ FOOTBALL ZONE</h1>
+
+            <div class="account">
+
+                <% if (user) { %>
+
+                    <span><%= user.nickname %>님 환영합니다.</span>
+
+                    <form action="/logout" method="POST">
+                        <button type="submit">로그아웃</button>
+                    </form>
+
+                <% } else { %>
+
+                    <a href="/login">로그인</a>
+                    <a href="/register">회원가입</a>
+
+                <% } %>
+
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <div class="nav-inner">
+            <a href="/" class="active">홈</a>
+            <a href="#schedule">경기 일정</a>
+            <a href="#results">경기 결과</a>
+            <a href="#standings">리그 순위</a>
+            <a href="#teams">구단 정보</a>
+        </div>
+    </nav>
+
+    <main>
+
+        <section class="banner">
+            <span>FOOTBALL INFORMATION</span>
+            <h2>축구의 모든 정보를 한곳에서</h2>
+            <p>경기 일정, 경기 결과, 리그 순위를 확인하세요.</p>
+            <p>※ 예시 경기 데이터입니다.</p>
+        </section>
+
+        <!-- 경기 일정 -->
+
+        <section class="section" id="schedule">
+
+            <div class="section-title">
+                <h2>경기 일정</h2>
+                <span>UPCOMING MATCHES</span>
+            </div>
+
+            <div class="match-list">
+
+                <% scheduled.forEach(function(match) { %>
+
+                    <div class="match-card">
+
+                        <div class="match-date">
+                            <%= match.match_time %>
+                        </div>
+
+                        <div class="match-content">
+
+                            <div class="match-team">
+                                <img src="<%= match.home_logo %>"
+                                     alt="<%= match.home_team %>">
+
+                                <span><%= match.home_team %></span>
+                            </div>
+
+                            <div class="match-score">
+                                <strong>VS</strong>
+                                <small>경기 예정</small>
+                            </div>
+
+                            <div class="match-team">
+                                <img src="<%= match.away_logo %>"
+                                     alt="<%= match.away_team %>">
+
+                                <span><%= match.away_team %></span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                <% }); %>
+
+            </div>
+
+        </section>
+
+        <!-- 경기 결과 -->
+
+        <section class="section" id="results">
+
+            <div class="section-title">
+                <h2>최근 경기 결과</h2>
+                <span>MATCH RESULTS</span>
+            </div>
+
+            <div class="match-list">
+
+                <% finished.forEach(function(match) { %>
+
+                    <div class="match-card">
+
+                        <div class="match-date">
+                            <%= match.match_time %>
+                        </div>
+
+                        <div class="match-content">
+
+                            <div class="match-team">
+                                <img src="<%= match.home_logo %>"
+                                     alt="<%= match.home_team %>">
+
+                                <span><%= match.home_team %></span>
+                            </div>
+
+                            <div class="match-score">
+                                <strong>
+                                    <%= match.home_score %> :
+                                    <%= match.away_score %>
+                                </strong>
+
+                                <small>경기 종료</small>
+                            </div>
+
+                            <div class="match-team">
+                                <img src="<%= match.away_logo %>"
+                                     alt="<%= match.away_team %>">
+
+                                <span><%= match.away_team %></span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                <% }); %>
+
+            </div>
+
+        </section>
+
+        <!-- 리그 순위 -->
+
+        <section class="section" id="standings">
+
+            <div class="section-title">
+                <h2>프리미어리그 순위</h2>
+                <span>LEAGUE TABLE</span>
+            </div>
+
+            <div class="standings-box">
+
+                <table class="standings-table">
+
+                    <thead>
+                        <tr>
+                            <th>순위</th>
+                            <th>구단</th>
+                            <th>경기</th>
+                            <th>승</th>
+                            <th>무</th>
+                            <th>패</th>
+                            <th>득점</th>
+                            <th>실점</th>
+                            <th>득실차</th>
+                            <th>승점</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <% standings.forEach(function(team, index) { %>
+
+                            <tr>
+
+                                <td><%= index + 1 %></td>
+
+                                <td>
+                                    <div class="ranking-team">
+
+                                        <img src="<%= team.logo_url %>"
+                                             alt="<%= team.name %>">
+
+                                        <span><%= team.name %></span>
+
+                                    </div>
+                                </td>
+
+                                <td><%= team.played %></td>
+                                <td><%= team.won %></td>
+                                <td><%= team.drawn %></td>
+                                <td><%= team.lost %></td>
+                                <td><%= team.gf %></td>
+                                <td><%= team.ga %></td>
+                                <td><%= team.gd %></td>
+
+                                <td class="points">
+                                    <%= team.points %>
+                                </td>
+
+                            </tr>
+
+                        <% }); %>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- 구단 정보 -->
+
+        <section class="section" id="teams">
+
+            <div class="section-title">
+                <h2>프리미어리그 구단</h2>
+                <span>PREMIER LEAGUE</span>
+            </div>
+
+            <div class="team-list">
+
+                <% teams.forEach(function(team) { %>
+
+                    <div class="team-card">
+
+                        <% if (team.logo_url) { %>
+
+                            <img src="<%= team.logo_url %>"
+                                 alt="<%= team.name %>">
+
+                        <% } %>
+
+                        <h3><%= team.name %></h3>
+                        <p><%= team.league %></p>
+
+                    </div>
+
+                <% }); %>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <h3>FOOTBALL ZONE</h3>
+        <p>축구 경기 정보 및 리그 순위</p>
+        <p>© 2026 FOOTBALL ZONE</p>
+    </footer>
+
+</body>
+</html>
